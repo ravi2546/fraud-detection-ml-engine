@@ -1,16 +1,10 @@
 from state import FraudState
 
-def action_agent(state: FraudState):
-    if state["decision"] == "BLOCK":
-        return {
-            "actions": [
-                "TRANSACTION_BLOCKED",
-                "CARD_FROZEN",
-                "CUSTOMER_ALERT_SENT",
-                "SOC_ALERT_RAISED"
-            ]
-        }
+def action_agent(state):
+    if state["decision"] == "HIGH_RISK":
+        action = "BLOCK_TRANSACTION"
+    else:
+        action = "ALLOW_TRANSACTION"
 
-    return {
-        "actions": ["TRANSACTION_APPROVED"]
-    }
+    return {"action": action}
+    

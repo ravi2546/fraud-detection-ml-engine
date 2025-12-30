@@ -1,17 +1,20 @@
-from state import FraudState
+from joblib import load
+import os
+import pandas as pd
 
-def behavioral_agent(state: FraudState):
+model_path = os.path.join(os.path.dirname(__file__), "models/behavioral_model.joblib")
+behavioral_model = load(model_path)
+
+def behavioral_agent(state):
     txn = state["transaction"]
 
-    risk = 0.1
-    reason = "Normal behavior"
+    df = pd.DataFrame([{
+        "amount": txn["amount"]
+    }])
 
-    if txn["amount"] > 50000:
-        risk = 0.6
-        reason = "High transaction amount"
+    risk = behavioral_model.predict_proba(df)[0][1]
 
-    # ✅ UPDATE shared state (do NOT replace it)
-    state["behavioral_risk"] = risk
-    state["behavioral_reason"] = reason
-    print("STATE AT BEHAVIOR:", state)
-    return state
+    return {
+        "behavioral_risk": float(risk),
+        "behavioral_reason": f"Predicted behavioral risk: {risk:.2f}"
+    }

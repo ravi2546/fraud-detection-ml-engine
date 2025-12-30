@@ -1,15 +1,26 @@
 from state import FraudState
 
-def decision_agent(state: FraudState):
-    avg_risk = (
-        state["behavioral_risk"]
-        + state["geo_risk"]
-        + state["device_risk"]
-    ) / 3
+def decision_agent(state):
+    # Collect agent risks
+    behavioral = state.get("behavioral_risk", 0)
+    geo = state.get("geo_risk", 0)
+    device = state.get("device_risk", 0)
 
-    decision = "BLOCK" if avg_risk > 0.7 else "ALLOW"
+    # Weighted average (can tweak weights)
+    final_risk = (behavioral*0.4 + geo*0.3 + device*0.3)
+    state["final_risk"] = final_risk
 
-    return {
-        "fraud_probability": round(avg_risk, 2),
-        "decision": decision
-    }
+    # Decision thresholds
+    if final_risk < 0.3:
+        decision = "LOW_RISK"
+        action = "ALLOW_TRANSACTION"
+    elif final_risk < 0.5:
+        decision = "MID_RISK"
+        action = "REVIEW_TRANSACTION"
+    else:
+        decision = "HIGH_RISK"
+        action = "BLOCK_TRANSACTION"
+
+    state["decision"] = decision
+    state["action"] = action
+    return {"final_risk": final_risk, "decision": decision, "action": action}

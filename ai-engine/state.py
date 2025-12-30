@@ -1,7 +1,6 @@
-# state.py
-from typing import TypedDict, Optional, Dict, Any
+from typing import TypedDict, Dict, Any
 
-class FraudState(TypedDict, total=False):
+class FraudState(TypedDict):
     transaction: Dict[str, Any]
 
     behavioral_risk: float
@@ -13,6 +12,6 @@ class FraudState(TypedDict, total=False):
     device_risk: float
     device_reason: str
 
-    fraud_probability: float
+    final_risk: float
     decision: str
-    actions: list
+    action: str

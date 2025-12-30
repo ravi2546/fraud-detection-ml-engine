@@ -1,0 +1,16 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ML models
+*.joblib
+
+# OS
+.DS_Store
+
+# Java
+target/
+*.class
